@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - PhoneHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><img src="images/logo.jpg" alt="PhoneHub"></a>
+
+        <ul class="navmenu">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#trending">Shop</a></li>
+            <li><a href="index.html#trending">Products</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="Wishlist.html" class="active">Wishlist</a></li>
+        </ul>
+
+        <div class="nav-icon">
+            <a href="#"><i class="bx bx-search"></i></a>
+            <a href="#"><i class="bx bx-user"></i></a>
+            <a href="cart.html" id="cart-icon"><i class="bx bx-cart"></i><span class="cart-count">0</span></a>
+            <a href="checklist.html" id="wishlist-icon"><i class="bx bx-heart"></i><span class="wishlist-count">0</span></a>
+            <div class="bx bx-menu" id="menu-icon"></div>
+        </div>
+    </header>
+
+    <section class="wishlist-section">
+        <div class="wishlist-container">
+            <h2>My Wishlist</h2>
+            <div class="wishlist-header">
+                <span class="item-col">Item</span>
+                <span class="price-col">Price</span>
+                <span class="status-col">Status</span>
+                <span class="action-col">Actions</span>
+            </div>
+            
+            <div class="wishlist-items" id="wishlist-items">
+                <!-- Wishlist items will be dynamically inserted here -->
+                <div class="empty-wishlist-message">
+                    <i class="bx bx-heart"></i>
+                    <h3>Your wishlist is empty</h3>
+                    <p>Add products to your wishlist by clicking the heart icon!</p>
+                    <a href="index.html#trending" class="shop-btn">Browse Products</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script src="checkout.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="Product.js"></script>
+
+</body>
+</html>

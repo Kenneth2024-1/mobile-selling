@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - PhoneHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><img src="images/logo.jpg" alt="PhoneHub"></a>
+
+        <ul class="navmenu">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#trending">Shop</a></li>
+            <li><a href="index.html#trending">Products</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="checklist.html" target="_blank">Wishlist</a></li>
+        </ul>
+
+        <div class="nav-icon">
+            <a href="#"><i class="bx bx-search"></i></a>
+            <a href="#"><i class="bx bx-user"></i></a>
+            <a href="cart.html" id="cart-icon"><i class="bx bx-cart"></i><span class="cart-count">0</span></a>
+            <a href="checklist.html" id="wishlist-icon"><i class="bx bx-heart"></i><span class="wishlist-count">0</span></a>
+            <div class="bx bx-menu" id="menu-icon"></div>
+        </div>
+    </header>
+
+    <section class="cart-section">
+        <div class="cart-container">
+            <h2>Your Shopping Cart</h2>
+            <div class="cart-header">
+                <span class="item-col">Item</span>
+                <span class="price-col">Price</span>
+                <span class="quantity-col">Quantity</span>
+                <span class="total-col">Total</span>
+                <span class="remove-col">Action</span>
+            </div>
+            
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be dynamically inserted here -->
+                <div class="empty-cart-message">
+                    <i class="bx bx-cart"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some products to your cart to see them here!</p>
+                    <a href="index.html#trending" class="shop-btn">Continue Shopping</a>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">KSH 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="shipping">KSH 500</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (16%):</span>
+                        <span id="tax">KSH 0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">KSH 0</span>
+                    </div>
+                </div>
+                
+                <div class="checkout-buttons">
+                    <a href="index.html#trending" class="continue-shopping">
+                        <i class="bx bx-arrow-back"></i> Continue Shopping
+                    </a>
+                    <button class="checkout-btn" id="checkout-btn">
+                        Proceed to Checkout <i class="bx bx-credit-card"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="checkout-container">
+                    <div class="billing-info">
+                        <h3>Billing Information</h3>
+                        <form id="checkout-form">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Delivery Address</label>
+                                <textarea id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="payment">Payment Method</label>
+                                    <select id="payment" required>
+                                        <option value="">Select Payment</option>
+                                        <option value="mpesa">M-Pesa</option>
+                                        <option value="card">Credit/Debit Card</option>
+                                        <option value="cash">Cash on Delivery</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="order-items" id="order-summary-items">
+                            <!-- Order items will be dynamically inserted here -->
+                        </div>
+                        <div class="order-totals">
+                            <div class="total-row">
+                                <span>Subtotal:</span>
+                                <span id="order-subtotal">KSH 0</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Shipping:</span>
+                                <span id="order-shipping">KSH 500</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Tax:</span>
+                                <span id="order-tax">KSH 0</span>
+                            </div>
+                            <div class="total-row grand-total">
+                                <span>Total:</span>
+                                <span id="order-total">KSH 0</span>
+                            </div>
+                        </div>
+
+                           <section class="cart-section">
+                       <
+                        <button class="place-order-btn" id="place-order-btn">
+                            Place Order <i class="bx bx-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmation-modal">
+        <div class="confirmation-content">
+            <i class="bx bx-check-circle"></i>
+            <h2>Order Confirmed!</h2>
+            <p>Your order has been successfully placed.</p>
+            <p>Order ID: <strong>PH-<span id="order-id">12345</span></strong></p>
+            <p>You will receive a confirmation email shortly.</p>
+            <button class="confirm-btn" id="close-confirmation">Continue Shopping</button>
+        </div>
+    </div>
+
+  <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script src="checkout.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="Product.js"></script>
+</body>
+</html>

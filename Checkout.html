@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - PhoneHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo"><img src="images/logo.jpg" alt="PhoneHub"></a>
+        <ul class="navmenu">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#trending">Shop</a></li>
+            <li><a href="index.html#trending">Products</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="checklist.html" class="active">Wishlist</a></li>
+        </ul>
+        <div class="nav-icon">
+            <a href="index.html"><i class="bx bx-home"></i></a>
+            <a href="cart.html"><i class="bx bx-cart"></i><span class="cart-count">0</span></a>
+            <a href="checklist.html"><i class="bx bx-heart"></i><span class="wishlist-count">0</span></a>
+        </div>
+    </header>
+
+    <section class="wishlist-section">
+        <div class="center-text">
+            <h2>My <span>Wishlist</span></h2>
+        </div>
+        
+        <div class="wishlist-container">
+            <div id="wishlist-items">
+                <!-- Wishlist items will be loaded here -->
+                <p class="empty-wishlist">Your wishlist is empty. Add items from the <a href="index.html#trending">products page</a>.</p>
+            </div>
+            
+            <div class="wishlist-actions">
+                <button onclick="clearWishlist()" class="clear-btn">Clear Wishlist</button>
+                <a href="index.html#trending" class="continue-btn">Continue Shopping</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="end-text">
+        <p>Copyright &#169; @2026. All Rights Reserved. Designed By Brian M. Mwaniki.</p>
+    </div>
+
+   <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script src="checkout.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="Product.js"></script>
+</body>
+</html>
